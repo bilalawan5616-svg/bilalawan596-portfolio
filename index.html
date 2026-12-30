@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal (@bilalawan596) — Content Writer Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            urdu: ['"Noto Nastaliq Urdu"', '"Jameel Noori Nastaleeq"', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom typography styling for the two live preview layouts */
+    .blog-prose h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.5rem 0 0.65rem;
+      letter-spacing: -0.01em;
+    }
+    .blog-prose p {
+      color: #334155;
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+    .blog-prose ul {
+      list-style: disc;
+      margin: 0 0 1rem 1.4rem;
+      color: #334155;
+    }
+    .blog-prose li {
+      margin-bottom: 0.45rem;
+      line-height: 1.65;
+    }
+    .blog-prose code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      font-size: 0.9em;
+    }
+    .blog-prose .callout {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin: 1.25rem 0;
+      color: #1e3a8a;
+    }
+
+    /* Clean Study PDF Print-Style Layout */
+    .pdf-prose {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #111827;
+    }
+    .pdf-prose h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 0.3rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+    .pdf-prose p {
+      margin-bottom: 0.9rem;
+      line-height: 1.7;
+      text-align: justify;
+      font-size: 0.98rem;
+    }
+    .pdf-prose ul {
+      list-style: disc;
+      margin: 0 0 1rem 1.4rem;
+      font-size: 0.96rem;
+    }
+    .pdf-prose li {
+      margin-bottom: 0.4rem;
+      line-height: 1.6;
+    }
+    .pdf-prose code {
+      background: #f1f5f9;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.25rem;
+      font-size: 0.88em;
+    }
+    .pdf-prose .callout {
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+      padding: 0.9rem 1.1rem;
+      margin: 1.25rem 0;
+      font-size: 0.94rem;
+    }
+
+    /* Bilingual Urdu Block */
+    .urdu-block {
+      direction: rtl;
+      text-align: right;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", serif;
+      font-size: 1.1rem;
+      line-height: 2.35;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1.1rem 1.35rem;
+      margin: 1rem 0;
+      color: #0f172a;
+    }
+    .pdf-prose .urdu-block {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.125rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-700">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all">
+    <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-bold text-white shadow-sm">B</span>
+        <div class="leading-tight">
+          <div class="text-sm font-bold text-slate-900">Bilal</div>
+          <div class="text-xs text-slate-500">@bilalawan596</div>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 sm:flex">
+        <a href="#services" class="transition hover:text-brand-600">Services</a>
+        <a href="#samples" class="transition hover:text-brand-600">Writing Samples</a>
+        <a href="#skills" class="transition hover:text-brand-600">Skills &amp; Education</a>
+      </nav>
+      <a href="https://www.fiverr.com/bilalawan596" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:text-sm">
+        Hire on Fiverr
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- 1. Hero / Profile Header -->
+    <section class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-50 blur-3xl"></div>
+      <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-2xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Available for Freelance • Fiverr Writer
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Writing English &amp; Urdu Content
+          </h1>
+          <p class="mt-2 text-sm font-medium text-brand-600">
+            Bilal (@bilalawan596) &middot; BS Software Engineering Student
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">
+            Detail-oriented content writer and BS Software Engineering student creating clear, well-structured English and bilingual (Urdu/English) articles, study guides, and blog posts—delivered ready to publish or export as a clean PDF.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#samples" class="inline-flex items-center justify-center rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">
+              View Writing Samples
+            </a>
+            <button id="copyBioBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
+              <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Copy Fiverr Bio</span>
+            </button>
+            <a href="https://www.fiverr.com/bilalawan596" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-brand-100 bg-brand-50 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-100">
+              Message @bilalawan596 &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Profile Summary Card -->
+        <div class="w-full shrink-0 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 md:w-64">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-4">
+            <img
+              src="https://placehold.co/96x96/2563eb/ffffff?text=BA"
+              onerror="this.src='https://placehold.co/96x96/2563eb/ffffff?text=B'"
+              alt="Bilal profile badge"
+              class="h-12 w-12 rounded-xl object-cover shadow-sm"
+            />
+            <div>
+              <div class="font-bold text-slate-900">Bilal</div>
+              <div class="text-xs text-slate-500">Pakistan &middot; English &amp; Urdu</div>
+            </div>
+          </div>
+          <dl class="mt-4 space-y-2.5 text-xs">
+            <div class="flex justify-between">
+              <dt class="text-slate-500">Focus</dt>
+              <dd class="font-semibold text-slate-800">Tech &amp; Study Content</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">Formats</dt>
+              <dd class="font-semibold text-slate-800">Blog Draft &amp; PDF</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">Fiverr</dt>
+              <dd class="font-semibold text-brand-600">@bilalawan596</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Services / What I Offer -->
+    <section id="services" class="mt-12">
+      <div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Services</p>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">What I Offer</h2>
+        </div>
+        <p class="text-sm text-slate-500">Clean structure, accurate wording, and on-time delivery.</p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <!-- Service 1 -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-100 hover:shadow-md">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Tech &amp; Study Articles</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Beginner-friendly explainers, programming tutorials, and structured notes written to make complex topics easy to scan and understand.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-100 hover:shadow-md">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Bilingual Summaries</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Clear English &amp; Urdu dual-language educational summaries designed for student handouts, revision sheets, and bilingual blogs.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-100 hover:shadow-md">
+          <div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Clean Formatting &amp; PDFs</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Every draft is delivered with clean headings, scannable bullet points, and callouts—ready to publish online or export as a print-ready study PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Writing Samples Showcase -->
+    <section id="samples" class="mt-14">
+      <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Portfolio Showcase</p>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">Interactive Writing Samples</h2>
+        </div>
+        <!-- 4. Custom Sample Previewer Toggle Button -->
+        <button id="toggleEditorBtn" type="button" class="inline-flex items-center justify-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-brand-200 hover:text-brand-600 sm:self-auto">
+          <span>+ Preview Your Own Draft</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Custom Draft Editor -->
+      <div id="editorPanel" class="mb-5 hidden rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Custom Sample Previewer</h3>
+            <p class="text-xs text-slate-500">Enter your own draft to preview it live in both Blog Draft and Study PDF formats.</p>
+          </div>
+          <button id="closeEditorBtn" type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="Close editor">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label for="customTitle" class="mb-1 block text-xs font-semibold text-slate-600">Title</label>
+            <input id="customTitle" type="text" placeholder="e.g., 5 Git Commands Every Beginner Should Know" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100" />
+          </div>
+          <div>
+            <label for="customSubtitle" class="mb-1 block text-xs font-semibold text-slate-600">Subtitle / Hook</label>
+            <input id="customSubtitle" type="text" placeholder="A concise one-sentence summary of the piece" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100" />
+          </div>
+          <div>
+            <label for="customBody" class="mb-1 block text-xs font-semibold text-slate-600">Body Text (Separate paragraphs with a blank line)</label>
+            <textarea id="customBody" rows="5" placeholder="Paste or type your draft article here..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button id="applyCustomBtn" type="button" class="rounded-xl bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">
+              Load into Preview
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Bar: Sample Switcher + Formatting Toggle -->
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <!-- Sample Switcher Tabs -->
+        <div class="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm" role="tablist">
+          <button type="button" data-sample="tech" class="sample-tab active rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white transition sm:text-sm">
+            Sample 1: Tech Article
+          </button>
+          <button type="button" data-sample="bilingual" class="sample-tab rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:text-sm">
+            Sample 2: Bilingual (EN/UR)
+          </button>
+          <button id="customTabBtn" type="button" data-sample="custom" class="sample-tab hidden rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:text-sm">
+            Custom Draft
+          </button>
+        </div>
+
+        <!-- Formatting Preview Toggle -->
+        <div class="inline-flex self-start rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:self-auto" aria-label="Formatting Preview Toggle">
+          <button type="button" data-mode="blog" class="mode-tab active rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition">
+            Blog Draft
+          </button>
+          <button type="button" data-mode="pdf" class="mode-tab rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+            Clean Study PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Stats & Copy Bar -->
+      <div class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-500 sm:text-sm">
+          <span>Words: <strong id="wordCount" class="text-slate-900">0</strong></span>
+          <span>Reading Time: <strong id="readTime" class="text-slate-900">1 min read</strong></span>
+          <span>Layout: <strong id="formatLabel" class="text-brand-600">Blog Draft</strong></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="copyTextBtn" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+            Copy Plain Text
+          </button>
+          <button id="copyMarkdownBtn" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+            Copy Markdown
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Preview Surface -->
+      <div class="rounded-3xl border border-slate-200/80 bg-slate-100/70 p-3 sm:p-6">
+        <article id="previewCard" class="mx-auto transition-all duration-200"></article>
+      </div>
+    </section>
+
+    <!-- 5. Skills & Education Footer Strip -->
+    <section id="skills" class="mt-14 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="grid gap-8 md:grid-cols-3">
+        <!-- Languages -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-brand-600">Languages</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="font-medium text-slate-900">English</span>
+              <span class="text-xs text-slate-500">Conversational / Fluent</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="font-medium text-slate-900">Urdu</span>
+              <span class="text-xs text-slate-500">Native / Bilingual</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Skills -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-brand-600">Skills</h3>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Content Writing</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Article &amp; Blog Writing</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Proofreading &amp; Editing</span>
+            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">Technical Writing</span>
+            <span class="rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">Python</span>
+            <span class="rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">C#</span>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-brand-600">Education</h3>
+          <div class="mt-3">
+            <div class="text-sm font-bold text-slate-900">B.S. Software Engineering</div>
+            <div class="mt-1 text-sm text-slate-600">MUST (Mirpur University of Science and Technology)</div>
+            <div class="mt-2 inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">Pakistan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    &copy; 2026 Bilal (@bilalawan596) &middot; Available on Fiverr for English &amp; Bilingual (Urdu/English) Writing.
+  </footer>
+
+  <script>
+    // Ready-made writing samples & bio content
+    const fiverrBio = "Detail-oriented content writer and BS Software Engineering student creating clear, well-structured English and bilingual (Urdu/English) articles, study guides, and blog posts—delivered ready to publish or export as a clean PDF.";
+
+    const samples = {
+      tech: {
+        kicker: "Tech & Study Guide • Sample Article",
+        pdfHeaderLeft: "STUDY SERIES • ENGLISH ARTICLE",
+        pdfHeaderRight: "Bilal (@bilalawan596)",
+        title: "Why Writing Clean Code Starts With Small, Readable Functions",
+        subtitle: "A beginner-friendly guide to turning messy, hard-to-debug scripts into structured code you can actually maintain.",
+        html: `
+          <p>When you first start learning to program, getting the code to run feels like the finish line. A week later, however, opening that same file to fix a tiny bug can feel like reading a foreign language. The difference between code that merely works and code that is easy to study and maintain usually comes down to one habit: <strong>breaking problems into small, readable functions.</strong></p>
+
+          <h2>1. The One-Job Rule</h2>
+          <p>A function should do one clear task and do it well. If you need the word "and" to describe what a function does—for example, <em>"read the CSV file and calculate averages and format the output"</em>—it is a strong sign you should split it into three separate steps.</p>
+          <ul>
+            <li><strong>Easier debugging:</strong> When something breaks, you immediately know which small block failed.</li>
+            <li><strong>Faster studying:</strong> Reviewers and classmates can scan your logic without tracing 100 lines at once.</li>
+            <li><strong>Simple reuse:</strong> Clean helper functions can be dropped into future assignments or projects.</li>
+          </ul>
+
+          <h2>2. Name Things for Humans, Not Compilers</h2>
+          <p>The computer does not care if you name a variable <code>x1</code> or <code>studentAverage</code>, but your future self certainly does. Descriptive names remove the need for cluttered comments and turn your logic into plain English.</p>
+
+          <div class="callout">
+            <strong>Quick Study Check:</strong> Before submitting your next project or tutorial draft, hide the code body and read only your function names. If they tell the full story from start to finish, your structure is solid.
+          </div>
+
+          <h2>Final Takeaway</h2>
+          <p>Clean writing and clean code share the same goal: clarity. Start with short sections, give every piece a clear purpose, and edit out anything that makes the reader pause unnecessarily.</p>
+        `,
+        plain: `Why Writing Clean Code Starts With Small, Readable Functions\nA beginner-friendly guide to turning messy, hard-to-debug scripts into structured code you can actually maintain.\n\nWhen you first start learning to program, getting the code to run feels like the finish line. A week later, opening that same file to fix a tiny bug can feel like reading a foreign language. Breaking problems into small, readable functions makes code far easier to study and maintain.\n\n1. The One-Job Rule\nA function should do one clear task and do it well. If you need "and" to describe it, split it into separate steps.\n- Easier debugging: Immediately know which small block failed.\n- Faster studying: Scan logic without tracing 100 lines at once.\n- Simple reuse: Drop helper functions into future projects.\n\n2. Name Things for Humans, Not Compilers\nDescriptive names like studentAverage turn your logic into plain English and reduce cluttered comments.\n\nQuick Study Check: Hide the code body and read only your function names. If they tell the full story, your structure is solid.\n\nFinal Takeaway\nClean writing and clean code share the same goal: clarity.`,
+        markdown: `# Why Writing Clean Code Starts With Small, Readable Functions\n*A beginner-friendly guide to turning messy, hard-to-debug scripts into structured code you can actually maintain.*\n\nWhen you first start learning to program, getting the code to run feels like the finish line. Breaking problems into small, readable functions makes code far easier to study and maintain.\n\n## 1. The One-Job Rule\nA function should do one clear task and do it well. If you need "and" to describe it, split it into separate steps:\n- **Easier debugging:** Immediately know which small block failed.\n- **Faster studying:** Scan logic without tracing 100 lines at once.\n- **Simple reuse:** Drop helper functions into future projects.\n\n## 2. Name Things for Humans, Not Compilers\nDescriptive names like \`studentAverage\` turn your logic into plain English.\n\n> **Quick Study Check:** Hide the code body and read only your function names. If they tell the full story, your structure is solid.\n\n## Final Takeaway\nClean writing and clean code share the same goal: clarity.`
+      },
+      bilingual: {
+        kicker: "Bilingual Summary • English & Urdu",
+        pdfHeaderLeft: "BILINGUAL STUDY NOTE • EN / UR",
+        pdfHeaderRight: "Bilal (@bilalawan596)",
+        title: "Active Recall: Why Testing Yourself Beats Re-Reading Notes",
+        subtitle: "A short dual-language study summary ideal for educational blogs, student handouts, and revision sheets.",
+        html: `
+          <h2>English Summary</h2>
+          <p>Many students spend hours highlighting textbooks and re-reading notes before an exam. While it feels productive, passive reading creates an illusion of mastery. <strong>Active recall</strong> flips the process: instead of putting information into your brain again, you practice pulling it out by answering questions from memory.</p>
+          <ul>
+            <li>Close your notebook after each topic and write down 3 key points from memory.</li>
+            <li>Turn headings into practice questions rather than copying definitions verbatim.</li>
+            <li>Review weak areas after 24 hours to lock concepts into long-term memory.</li>
+          </ul>
+
+          <h2>اردو خلاصہ (Urdu Summary)</h2>
+          <div class="urdu-block">
+            بہت سے طلباء امتحان سے پہلے گھنٹوں نوٹس دوبارہ پڑھنے اور کتاب پر ہائی لائٹ کرنے میں گزار دیتے ہیں۔ اگرچہ یہ طریقہ آسان لگتا ہے، مگر یہ صرف یاد ہونے کا احساس پیدا کرتا ہے۔ <strong>ایکٹو ریکال (Active Recall)</strong> اس عمل کو الٹ دیتا ہے: معلومات کو بار بار پڑھنے کے بجائے آپ یادداشت سے سوالات کے جوابات دینے کی مشق کرتے ہیں۔ ہر ٹاپک کے بعد کاپی بند کر کے تین اہم نکات خود لکھیں اور کمزور حصوں کی اگلے دن دوبارہ دہرائی کریں۔
+          </div>
+
+          <div class="callout">
+            <strong>Key Takeaway:</strong> Reading builds familiarity; testing builds real memory.
+            <span class="mt-2 block font-urdu text-base leading-loose" dir="rtl">اہم نکتہ: صرف پڑھنا واقفیت پیدا کرتا ہے، جبکہ خود کو جانچنا مضبوط یادداشت بناتا ہے۔</span>
+          </div>
+        `,
+        plain: `Active Recall: Why Testing Yourself Beats Re-Reading Notes\n\nEnglish Summary:\nMany students spend hours highlighting textbooks and re-reading notes. Active recall flips the process: instead of re-reading passively, you practice pulling information out from memory.\n- Close your notebook and write 3 key points from memory.\n- Turn headings into practice questions.\n- Review weak areas after 24 hours.\n\nاردو خلاصہ:\nبہت سے طلباء امتحان سے پہلے گھنٹوں نوٹس دوبارہ پڑھنے میں گزار دیتے ہیں، مگر ایکٹو ریکال (Active Recall) میں آپ یادداشت سے سوالات کے جوابات دینے کی مشق کرتے ہیں۔ ہر ٹاپک کے بعد کاپی بند کر کے تین اہم نکات خود لکھیں اور کمزور حصوں کی اگلے دن دہرائی کریں۔\n\nKey Takeaway: Reading builds familiarity; testing builds real memory.`,
+        markdown: `# Active Recall: Why Testing Yourself Beats Re-Reading Notes\n\n## English Summary\nPassive reading creates an illusion of mastery. **Active recall** flips the process by practicing retrieval from memory:\n- Close your notebook and write 3 key points from memory.\n- Turn headings into practice questions.\n- Review weak areas after 24 hours.\n\n## اردو خلاصہ\nایکٹو ریکال میں بار بار پڑھنے کے بجائے یادداشت سے سوالات کے جوابات دینے کی مشق کی جاتی ہے۔ ہر ٹاپک کے بعد تین اہم نکات خود لکھیں اور کمزور حصوں کی اگلے دن دوبارہ دہرائی کریں۔`
+      }
+    };
+
+    let currentSampleKey = 'tech';
+    let currentMode = 'blog';
+
+    const previewCard = document.getElementById('previewCard');
+    const wordCountEl = document.getElementById('wordCount');
+    const readTimeEl = document.getElementById('readTime');
+    const formatLabelEl = document.getElementById('formatLabel');
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    // Safe clipboard copy (works inside sandboxed iframes too)
+    function copyText(text, btn, defaultLabel, successToast) {
+      let copied = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (err) {
+        copied = false;
+      }
+
+      if (!copied && navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+
+      // Visual button feedback
+      if (btn) {
+        const span = btn.querySelector('span') || btn;
+        const original = defaultLabel || span.textContent;
+        span.textContent = 'Copied!';
+        btn.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-700');
+        setTimeout(() => {
+          span.textContent = original;
+          btn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-700');
+        }, 1600);
+      }
+
+      // Toast notification
+      toastMsgEl.textContent = successToast || 'Copied to clipboard!';
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 2200);
+    }
+
+    // Escape user input for custom sample preview
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render active sample in active layout mode
+    function renderPreview() {
+      const sample = samples[currentSampleKey];
+      formatLabelEl.textContent = currentMode === 'blog' ? 'Blog Draft' : 'Clean Study PDF';
+
+      if (currentMode === 'blog') {
+        previewCard.className = 'mx-auto max-w-4xl rounded-2xl border border-slate-200 border-t-4 border-t-brand-600 bg-white p-6 shadow-sm sm:p-10 blog-prose';
+        previewCard.innerHTML = `
+          <div class="mb-2 text-xs font-bold uppercase tracking-wider text-brand-600">${sample.kicker}</div>
+          <h1 class="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl">${sample.title}</h1>
+          <p class="mt-3 border-b border-slate-200 pb-5 text-base text-slate-500">${sample.subtitle}</p>
+          <div class="mt-6">${sample.html}</div>
+        `;
+      } else {
+        previewCard.className = 'mx-auto max-w-3xl rounded-sm border border-slate-300 bg-white p-7 shadow-lg sm:p-12 pdf-prose';
+        previewCard.innerHTML = `
+          <div class="mb-5 flex items-center justify-between border-b-2 border-slate-900 pb-2 font-sans text-[11px] font-semibold uppercase tracking-widest text-slate-600">
+            <span>${sample.pdfHeaderLeft || sample.kicker}</span>
+            <span>${sample.pdfHeaderRight || 'Study PDF'}</span>
+          </div>
+          <h1 class="text-2xl font-bold leading-snug text-slate-900 sm:text-[1.75rem]">${sample.title}</h1>
+          <p class="mt-2 italic text-slate-600">${sample.subtitle}</p>
+          <div class="mt-6">${sample.html}</div>
+          <div class="mt-8 border-t border-slate-200 pt-3 font-sans text-[11px] text-slate-400 flex justify-between">
+            <span>Formatted Study PDF Preview</span>
+            <span>@bilalawan596</span>
+          </div>
+        `;
+      }
+
+      // Word count & reading time (supports English + Urdu)
+      const rawText = previewCard.innerText.replace(/\s+/g, ' ').trim();
+      const words = rawText ? rawText.split(' ').filter(Boolean).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      wordCountEl.textContent = words;
+      readTimeEl.textContent = `${mins} min read`;
+    }
+
+    // Update active tab styling
+    function setActiveSampleTab(key) {
+      currentSampleKey = key;
+      document.querySelectorAll('.sample-tab').forEach(btn => {
+        const isActive = btn.dataset.sample === key;
+        btn.classList.toggle('bg-brand-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-slate-600', !isActive);
+        btn.classList.toggle('hover:bg-slate-100', !isActive);
+      });
+      renderPreview();
+    }
+
+    function setActiveModeTab(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isActive = btn.dataset.mode === mode;
+        btn.classList.toggle('bg-slate-900', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-slate-600', !isActive);
+        btn.classList.toggle('hover:bg-slate-100', !isActive);
+      });
+      renderPreview();
+    }
+
+    // Event listeners
+    document.querySelectorAll('.sample-tab').forEach(btn => {
+      btn.addEventListener('click', () => setActiveSampleTab(btn.dataset.sample));
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => setActiveModeTab(btn.dataset.mode));
+    });
+
+    document.getElementById('copyBioBtn').addEventListener('click', function () {
+      copyText(fiverrBio, this, 'Copy Fiverr Bio', 'Fiverr bio copied!');
+    });
+
+    document.getElementById('copyTextBtn').addEventListener('click', function () {
+      copyText(samples[currentSampleKey].plain, this, 'Copy Plain Text', 'Plain text copied!');
+    });
+
+    document.getElementById('copyMarkdownBtn').addEventListener('click', function () {
+      copyText(samples[currentSampleKey].markdown, this, 'Copy Markdown', 'Markdown copied!');
+    });
+
+    // Custom Draft Editor toggle & loader
+    const editorPanel = document.getElementById('editorPanel');
+    document.getElementById('toggleEditorBtn').addEventListener('click', () => {
+      editorPanel.classList.toggle('hidden');
+    });
+    document.getElementById('closeEditorBtn').addEventListener('click', () => {
+      editorPanel.classList.add('hidden');
+    });
+
+    document.getElementById('applyCustomBtn').addEventListener('click', () => {
+      const rawTitle = document.getElementById('customTitle').value.trim() || 'Untitled Sample Draft';
+      const rawSubtitle = document.getElementById('customSubtitle').value.trim() || 'Custom preview draft.';
+      const rawBody = document.getElementById('customBody').value.trim();
+
+      if (!rawBody) {
+        toastMsgEl.textContent = 'Please enter some body text first.';
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 2000);
+        return;
+      }
+
+      const paragraphs = rawBody
+        .split(/\n\s*\n/)
+        .map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+        .join('');
+
+      samples.custom = {
+        kicker: 'Custom Draft • Live Preview',
+        pdfHeaderLeft: 'CUSTOM DRAFT PREVIEW',
+        pdfHeaderRight: 'Bilal (@bilalawan596)',
+        title: escapeHtml(rawTitle),
+        subtitle: escapeHtml(rawSubtitle),
+        html: paragraphs,
+        plain: `${rawTitle}\n${rawSubtitle}\n\n${rawBody}`,
+        markdown: `# ${rawTitle}\n*${rawSubtitle}*\n\n${rawBody}`
+      };
+
+      document.getElementById('customTabBtn').classList.remove('hidden');
+      editorPanel.classList.add('hidden');
+      setActiveSampleTab('custom');
+    });
+
+    // Initial render
+    renderPreview();
+  </script>
+</body>
+</html>
